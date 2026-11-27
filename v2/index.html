@@ -522,6 +522,49 @@ footer.nt::before,footer.nt::after{display:none}
   #rail .pc small{font-size:11px}
   #rail .pc .ov{padding:90px 12px 14px}
 }
+
+/* ================= v2.3 ================= */
+/* faded circular halos */
+#ablauf .wrap,#vorteile .wrap,#stimmen .wrap,#beispiele .wrap{position:relative;z-index:1}
+#ablauf .wrap::before,#vorteile .wrap::before,#stimmen .wrap::before{content:"";position:absolute;z-index:-1;left:50%;width:min(760px,150vw);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);filter:blur(60px);pointer-events:none}
+#ablauf .wrap::before{top:46%;background:#d3e4fb;opacity:.7}
+#vorteile .wrap::before{top:6%;background:#e3eefc;opacity:.9}
+#stimmen .wrap::before{top:-8%;background:#1d4f9a;opacity:.4}
+.devwrap{position:relative;max-width:610px;margin:26px auto 0}
+.devwrap::before{content:"";position:absolute;z-index:0;left:50%;top:52%;width:112%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#16397a;opacity:.75;filter:blur(34px)}
+.devwrap .dev{position:relative;z-index:1;width:100%;max-width:none;margin:0}
+/* short accent bar on cards */
+.stp,.ben{position:relative}
+.stp::before,.ben::before{content:"";position:absolute;top:-1px;left:50%;width:46px;height:4px;margin-left:-23px;border-radius:0 0 4px 4px;background:var(--blue)}
+.ben{padding:30px 16px 28px;min-height:200px;align-content:start}
+@media(min-width:960px){.ben{padding:42px 22px 38px;min-height:268px}.ben h3{font-size:16px}.ben p{font-size:13px}.stp{padding:26px 16px 24px}}
+/* testimonials: top aligned, natural heights, 10% thinner */
+.rl{align-items:flex-start}
+.rc{min-height:0;flex-basis:min(68vw,254px)}
+.rc blockquote{flex:none;font-weight:500;color:#16233a}
+.rc .who{margin-top:4px}
+@media(min-width:960px){.rc{flex-basis:270px}}
+/* owner card: glass logo badge */
+.owner{position:relative}
+.owner::before{content:"";position:absolute;z-index:0;top:-70px;right:-70px;width:210px;height:210px;border-radius:50%;background:#dbe8fa}
+.owner>*{position:relative;z-index:1}
+.owner .glass{position:absolute;z-index:3;top:14px;right:14px;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 30px -12px rgba(29,111,217,.55),inset 0 1px 0 #fff,inset 0 -8px 18px rgba(29,111,217,.08)}
+.owner .glass::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(29,111,217,.4);animation:spin 40s linear infinite}
+.owner .glass img{width:44px;height:auto;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.owner .glass::after{animation:none}}
+@media(min-width:960px){.owner .glass{top:22px;right:22px;width:92px;height:92px}.owner .glass img{width:54px}.owner::before{top:-90px;right:-90px;width:290px;height:290px}}
+#ablauf,#vorteile{overflow-x:clip}
+.owner{overflow:hidden}
+
+#ablauf,#vorteile,#stimmen,#beispiele{overflow:clip;isolation:isolate}
+#stimmen .rl,#stimmen .rnav,#stimmen .rsum{position:relative;z-index:2}
+.devwrap::before{filter:blur(22px);opacity:.62;background:#1a468f}
+.ben{align-content:center}
+.owner::before{top:-120px;right:-120px;width:270px;height:270px}
+@media(min-width:960px){.owner::before{top:-150px;right:-150px;width:360px;height:360px}.ob{padding-right:130px}}
 </style>
 </head>
 <body>
@@ -631,7 +674,7 @@ footer.nt::before,footer.nt::after{display:none}
     <span class="eyebrow">Beispiele</span>
     <h2 class="h2">So kann Ihr Auftritt auf dem <b class="acc">Handy</b> aussehen</h2>
     <p class="sub">Die meisten Ihrer Kunden suchen mobil. Deshalb denken wir jede Seite zuerst für das Smartphone.</p>
-    <img class="dev" src="img/beispiele-laptop.webp" alt="Beispiele umgesetzter Websites auf Laptop und im Browser" width="1500" height="1077" loading="lazy">
+    <div class="devwrap"><img class="dev" src="img/beispiele-laptop.webp" alt="Beispiele umgesetzter Websites auf Laptop und im Browser" width="1500" height="1077" loading="lazy"></div>
     <p class="note">Beispielhafte Darstellung. Ihr Auftritt wird individuell für Sie gestaltet.</p>
     <button class="btn mid" data-open>Kostenlose Erstberatung <span class="go"><svg class="ic" aria-hidden="true"><use href="#l-arrow-right"/></svg></span></button>
   </div>
@@ -671,7 +714,7 @@ footer.nt::before,footer.nt::after{display:none}
   <div class="wrap">
     <span class="eyebrow">Ihr Ansprechpartner</span>
     <h2 class="h2">Direkt mit der <b>Agentur</b> sprechen</h2>
-    <div class="owner">
+    <div class="owner"><div class="glass" aria-hidden="true"><img src="img/lm-mark.webp" alt="" width="218" height="102"></div>
       <div class="op"><img src="img/ioan-polo.webp" alt="Ioan Meyer, Inhaber" width="1122" height="1402" loading="lazy"></div>
       <div class="ob">
         <div class="ohead"><div><h3>Ioan Meyer</h3><small>Inhaber · Landsberg am Lech</small></div></div>
