@@ -507,6 +507,21 @@ footer li .ic{font-size:18px;color:var(--mint);margin-top:1px}
   .hm::before{-webkit-mask-image:linear-gradient(#000 62%,transparent 94%);mask-image:linear-gradient(#000 62%,transparent 94%)}
 }
 .steps-h .h2{text-align:center}.stp{align-content:start}
+
+/* footer: no divider over the logo band; one column on mobile */
+footer.nt::before,footer.nt::after{display:none}
+@media(max-width:959px){footer .wrap.f{grid-template-columns:1fr}}
+/* Leistungen: photo cards, text over the image */
+.pc .ov{background:linear-gradient(0deg,rgba(11,27,52,.88) 0%,rgba(11,27,52,.55) 55%,rgba(11,27,52,0) 100%);padding:70px 13px 14px}
+.pc small{color:#e3edfb}
+@media(min-width:1180px){
+  #rail{grid-template-columns:repeat(6,1fr);gap:10px;max-width:1380px;padding:0 28px}
+  #rail .pc{aspect-ratio:2/3;border-radius:10px}
+  #rail .pc img{object-position:50% 20%}
+  #rail .pc strong{font-size:clamp(17px,1.5vw,22px)}
+  #rail .pc small{font-size:11px}
+  #rail .pc .ov{padding:90px 12px 14px}
+}
 </style>
 </head>
 <body>
@@ -856,7 +871,7 @@ function render(){
   bind();
 }
 function bind(){
-  var back=document.getElementById('back');if(back)back.onclick=function(){S.i=Math.max(0,S.i-1);render();};
+  var back=document.getElementById('back');if(back)back.onclick=function(){S.i=Math.max(0,S.i-1);render();scrollCard();};
   if(S.i===2){bindContact();return;}
   var tiles=body.querySelectorAll('.tile');
   Array.prototype.forEach.call(tiles,function(t){t.onclick=function(){
@@ -872,7 +887,8 @@ function bind(){
   var nx=document.getElementById('next');
   if(nx)nx.onclick=function(){S.i=1;render();scrollCard();};
 }
-function scrollCard(){var c=document.getElementById('quizCard');if(c.closest('#sheet')){document.querySelector('.sheet-panel').scrollTo({top:0,behavior:'smooth'});return;}var r=c.getBoundingClientRect();if(r.top<0||r.top>120)c.scrollIntoView({behavior:'smooth',block:'start'});}
+function scrollCard(){var c=document.getElementById('quizCard');if(c.closest('#sheet')){document.querySelector('.sheet-panel').scrollTo({top:0,behavior:'smooth'});return;}
+  setTimeout(function(){var r=c.getBoundingClientRect(),vh=window.innerHeight,d=r.height>vh-40?r.top-16:r.top+r.height/2-vh/2;if(Math.abs(d)>24)window.scrollBy({top:d,behavior:'smooth'});},30);}
 function contactHTML(){
   return '<h2 class="q">Wie erreichen wir Sie?</h2><p class="qsub">Dann melden wir uns für Ihre kostenlose Erstberatung.</p>'+
   '<form id="cform" novalidate>'+
