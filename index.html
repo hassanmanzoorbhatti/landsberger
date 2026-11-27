@@ -373,8 +373,9 @@ footer a:hover{color:#fff;text-decoration:underline}
 .pc small{font-size:10.5px}
 .pc .ov{padding:44px 11px 11px}
 .rl{scroll-snap-type:none;gap:14px;padding:30px 16px 6px;overflow-x:auto;scroll-behavior:auto}
-.rc{flex:0 0 min(70vw,252px);scroll-snap-align:none;padding:16px 16px 17px;gap:11px;border-radius:14px}
-.rc .who{padding:0;border:0;order:-1;gap:11px}
+.rc{flex:0 0 min(76vw,282px);scroll-snap-align:none;padding:22px 20px 20px;gap:14px;border-radius:8px;min-height:300px}
+.rc .qi{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--mint));color:#fff;font:700 19px/1 Georgia,serif;padding-top:7px}
+.rc .who{margin-top:auto;padding:14px 0 0;border:0;gap:11px}
 .rc .who .st{display:block;height:11px;width:auto;margin-top:5px}
 .rc .who b{font-size:13.5px}
 .rc blockquote{font-size:13px;line-height:1.62}
@@ -408,7 +409,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   .hm .tag small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
   #quizHome{align-self:center;margin-top:0;padding-bottom:36px}
   .pc{flex-basis:206px}
-  .rc{flex-basis:272px}
+  .rc{flex-basis:300px;min-height:320px}
   .owner{grid-template-columns:340px 1fr;margin-top:44px}
   .op{padding:34px 30px 0}.op img{width:270px}
   .ob{padding:40px 44px;align-content:center}
@@ -416,6 +417,12 @@ footer a:hover{color:#fff;text-decoration:underline}
   .ob .clist{grid-template-columns:max-content max-content;gap:14px 40px}
 }
 @media(max-width:959px){.hm .tag{display:none}}
+.ob .clist{grid-column:auto;grid-row:auto;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px;align-content:start}
+.fin{padding:78px 0 74px}
+footer .band{height:48px}
+footer .wrap.f{padding-top:60px;padding-bottom:128px;gap:30px 16px}
+footer .legal{margin-top:10px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+@media(min-width:960px){.fin{padding:116px 0 108px}footer .wrap.f{padding-top:84px;padding-bottom:64px;gap:30px 28px}footer .legal{margin-top:20px;padding-top:28px}}
 </style>
 </head>
 <body>
@@ -677,7 +684,7 @@ function ncard(kind,title,sub){return '<div class="ncard"><img src="img/card-'+k
   document.getElementById('rsum').innerHTML='<b>'+avgTxt+'</b><img src="img/i-stars.webp" alt="5 Sterne"><span>aus '+n+' Kundenstimmen</span>';
   document.getElementById('rl').innerHTML=R.map(function(r){
     var ini=r.name.split(' ').map(function(p){return p[0];}).join('').slice(0,2);
-    return '<article class="rc"><div class="who"><div class="av">'+ini+'</div><div><b>'+r.name+'</b><img class="st" src="img/i-stars.webp" alt="'+r.stars+' Sterne"></div></div><blockquote>'+r.text+'</blockquote></article>';
+    return '<article class="rc"><div class="qi" aria-hidden="true">&ldquo;</div><blockquote>'+r.text+'</blockquote><div class="who"><div class="av">'+ini+'</div><div><b>'+r.name+'</b><img class="st" src="img/i-stars.webp" alt="'+r.stars+' Sterne"></div></div></article>';
   }).join('');
 })();
 
