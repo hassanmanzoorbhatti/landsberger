@@ -570,6 +570,37 @@ footer.nt::before,footer.nt::after{display:none}
 @media(max-width:959px){#kontakt .wrap{padding-inline:30px}}
 @media(min-width:960px){.owner .op{border-radius:20px 0 0 20px}.owner .ob{border-radius:0 20px 20px 0}.lmb.ob2{--s:100px}}
 .lmb.hb::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(11,27,52,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 30px -10px rgba(5,25,70,.6),0 0 0 1px rgba(255,255,255,.25)}
+
+/* ================= v2.5 ================= */
+html{overflow-x:hidden}body{overflow-x:clip}
+/* crossing logo bands under Leistungen */
+#ablauf.nt::before,#ablauf.nt::after{display:none}
+.xb{position:relative;height:150px;margin:-75px 0;overflow:hidden;z-index:5;pointer-events:none}
+.xb .band{position:absolute;left:-6%;top:50%;width:112%;height:52px;margin-top:-26px;display:flex;align-items:center;overflow:hidden}
+.xb .b1{background:#1d6fd9;transform:rotate(-3.4deg)}
+.xb .b2{background:#1558b8;transform:rotate(2.8deg) translateY(8px);opacity:.96}
+.xb .trk{display:flex;gap:54px;width:max-content;animation:mq 60s linear infinite}
+.xb .b2 .trk{animation-direction:reverse}
+.xb img{height:20px;width:auto;flex:none}
+@media(max-width:959px){.xb{height:110px;margin:-55px 0}.xb .band{height:36px;margin-top:-18px}.xb .b1{transform:rotate(-5deg)}.xb .b2{transform:rotate(4.5deg) translateY(6px)}.xb img{height:14px}.xb .trk{gap:36px}}
+@media(prefers-reduced-motion:reduce){.xb .trk{animation:none}}
+/* LM seam marks: more blur, half outside the page */
+.seam img{width:clamp(210px,36vw,480px);filter:blur(9px) drop-shadow(0 20px 30px rgba(0,170,220,.35));opacity:.58}
+.seam.l img{left:-12vw}.seam.r img{right:-12vw}
+@media(min-width:960px){.seam img{filter:blur(10px) drop-shadow(0 24px 34px rgba(0,170,220,.35))}.seam.l img{left:-8vw}.seam.r img{right:-8vw}}
+/* Beispiele: soft colour glow on the left */
+.glowl{position:absolute;z-index:0;left:-18vw;top:18%;width:min(640px,90vw);aspect-ratio:1;border-radius:50%;background:#1b5fb8;opacity:.42;filter:blur(90px);pointer-events:none}
+.bsp .wrap{position:relative;z-index:1}
+/* improved glass badge */
+.lmb .core{inset:19%;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 26px -10px rgba(10,60,140,.5),inset 0 1px 0 #fff}
+.lmb .core img{width:80%;filter:drop-shadow(0 2px 3px rgba(0,140,210,.35))}
+.lmb.hb::before{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 16px 34px -12px rgba(10,40,110,.55),inset 0 0 0 1px rgba(255,255,255,.75)}
+.lmb.hb{color:#0b2a5c;--s:112px;left:77%;top:25%}
+.lmb.hb .ring text{font-weight:700}
+.lmb.fb{position:relative;--s:112px;color:#1558b8;flex:none;pointer-events:auto}
+.lmb.fb::before{content:"";position:absolute;inset:0;border-radius:50%;background:#e4eefc}
+.lmb.fb .ring,.lmb.fb .core{z-index:1}
+@media(min-width:960px){.lmb.fb{--s:150px}}
 </style>
 </head>
 <body>
@@ -596,7 +627,7 @@ footer.nt::before,footer.nt::after{display:none}
           <div><span class="ib"><svg class="ic" aria-hidden="true"><use href="#l-clock"/></svg></span>Mo–Fr 09–18 Uhr erreichbar</div>
         </div>
         <div class="hm">
-          <div class="mw"><img class="model" src="img/ioan-hero.webp" alt="Ioan Meyer, Inhaber der Landsberger Medienagentur" width="1122" height="1402" loading="lazy"><div class="lmb hb" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rp" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#rp" startOffset="0" textLength="254" lengthAdjust="spacing">LANDSBERGER MEDIENAGENTUR · LANDSBERG AM LECH · </textPath></text></svg><span class="core"><img src="img/lm-badge.webp" alt="" width="300" height="144"></span></div></div>
+          <div class="mw"><img class="model" src="img/ioan-hero.webp" alt="Ioan Meyer, Inhaber der Landsberger Medienagentur" width="1122" height="1402" loading="lazy"><div class="lmb hb" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rp1" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#rp1" startOffset="0" textLength="254" lengthAdjust="spacing">LANDSBERGER MEDIENAGENTUR · LANDSBERG AM LECH · </textPath></text></svg><span class="core"><img src="img/lm-badge.webp" alt="" width="300" height="144"></span></div></div>
           <div class="tag"><b>Ioan Meyer</b><small>Inhaber · Landsberg am Lech</small></div>
         </div>
       </div>
@@ -626,6 +657,7 @@ footer.nt::before,footer.nt::after{display:none}
   </div>
 </section>
 
+<div class="xb" aria-hidden="true"><div class="band b1"><div class="trk"></div></div><div class="band b2"><div class="trk"></div></div></div>
 <!-- ============ SO ARBEITEN WIR (hell) ============ -->
 <section class="sec lt ablauf nt" id="ablauf" style="--prev:#0b1b34">
   <div class="wrap">
@@ -676,7 +708,7 @@ footer.nt::before,footer.nt::after{display:none}
 
 <div class="seam r" aria-hidden="true"><img src="img/lm-mark.webp" alt="" width="800" height="384" style="--r:10deg"></div>
 <!-- ============ BEISPIELE (dunkel) ============ -->
-<section class="sec dk bsp nt" id="beispiele" style="--prev:#fff;overflow:hidden">
+<section class="sec dk bsp nt" id="beispiele" style="--prev:#fff;overflow:hidden"><span class="glowl" aria-hidden="true"></span>
   <div class="wrap">
     <span class="eyebrow">Beispiele</span>
     <h2 class="h2">So kann Ihr Auftritt auf dem <b class="acc">Handy</b> aussehen</h2>
@@ -722,7 +754,7 @@ footer.nt::before,footer.nt::after{display:none}
   <div class="wrap">
     <span class="eyebrow">Ihr Ansprechpartner</span>
     <h2 class="h2">Direkt mit der <b>Agentur</b> sprechen</h2>
-    <div class="owner"><div class="lmb ob2" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rp" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#rp" startOffset="0" textLength="254" lengthAdjust="spacing">LANDSBERGER MEDIENAGENTUR · LANDSBERG AM LECH · </textPath></text></svg><span class="core"><img src="img/lm-badge.webp" alt="" width="300" height="144"></span></div>
+    <div class="owner"><div class="lmb ob2" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rp2" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#rp2" startOffset="0" textLength="254" lengthAdjust="spacing">LANDSBERGER MEDIENAGENTUR · LANDSBERG AM LECH · </textPath></text></svg><span class="core"><img src="img/lm-badge.webp" alt="" width="300" height="144"></span></div>
       <div class="op"><img src="img/ioan-polo.webp" alt="Ioan Meyer, Inhaber" width="1122" height="1402" loading="lazy"></div>
       <div class="ob">
         <div class="ohead"><div><h3>Ioan Meyer</h3><small>Inhaber · Landsberg am Lech</small></div></div>
@@ -745,7 +777,7 @@ footer.nt::before,footer.nt::after{display:none}
 <section class="dk fin nt" style="--prev:#f1f6fb">
   <div class="wrap">
     <div class="zcard">
-      <span class="seal" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#l-badge-check"/></svg></span>
+      <div class="lmb fb" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rp3" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#rp3" startOffset="0" textLength="254" lengthAdjust="spacing">LANDSBERGER MEDIENAGENTUR · LANDSBERG AM LECH · </textPath></text></svg><span class="core"><img src="img/lm-badge.webp" alt="" width="300" height="144"></span></div>
       <div>
         <h3>Bereit für einen Auftritt, der <b>Kunden bringt?</b></h3>
         <p>Erstberatung und Angebot sind kostenlos. <b>Ein Vertrag entsteht erst, wenn Sie Ja sagen.</b></p>
@@ -822,6 +854,7 @@ function de(n){return String(n).replace('.',',');}
 function arrowGo(){return '<span class="go"><svg class="ic" aria-hidden="true"><use href="#l-arrow-right"/></svg></span>';}
 function stars(){var s='<svg class="ic" aria-hidden="true"><use href="#l-star"/></svg>';return '<span class="stars" role="img" aria-label="5 Sterne">'+s+s+s+s+s+'</span>';}
 function ncard(kind,title,sub){return '<div class="ncard"><img src="img/card-'+kind+'.webp" alt=""><div class="t"><b>'+title+'</b><span>'+sub+'</span></div></div>';}
+(function(){document.querySelectorAll('.xb .trk').forEach(function(t){var h='';for(var i=0;i<24;i++)h+='<img src="img/logo-light.webp" alt="">';t.innerHTML=h;});})();
 (function(){var m=document.getElementById('mq'),h='';for(var i=0;i<16;i++)h+='<img src="img/logo-light.webp" alt="">';m.innerHTML=h;})();
 
 /* rating pill, scarcity, reviews */
